@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+# Block commits containing secrets or sensitive files.
+blocked='(^|/)(\.env(\..*)?|.*\.(pem|key|p12|pfx)|id_rsa.*|storageState.*\.json|\.auth/.*|\.npmrc|\.netrc)$'
+files=$(git diff --cached --name-only --diff-filter=ACM)
+bad=$(echo "$files" | grep -E "$blocked" | grep -v '^\.env\.example$')
+if [ -n "$bad" ]; then echo "BLOCKED sensitive files:"; echo "$bad"; exit 1; fi
+pat='(AKIA[0-9A-Z]{16}|gh[pousr]_[A-Za-z0-9]{30,}|github_pat_[A-Za-z0-9_]{30,}|xox[baprs]-[A-Za-z0-9-]{10,}|sk-[A-Za-z0-9]{20,}|AIza[0-9A-Za-z_-]{35}|-----BEGIN [A-Z ]*PRIVATE KEY-----|(password|passwd|secret|token|api[_-]?key)["'"'"']?\s*[:=]\s*["'"'"'][^"'"'"'$ ]{6,}["'"'"'])'
+hits=$(git diff --cached -U0 --no-color -- . ':!.githooks' | grep -E '^\+[^+]' | grep -Ei "$pat")
+if [ -n "$hits" ]; then echo "BLOCKED possible secrets in staged changes:"; echo "$hits"; echo "Use process.env + .env. Bypass only if false positive: git commit --no-verify"; exit 1; fi

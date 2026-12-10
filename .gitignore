@@ -1,4 +1,32 @@
+# Dependencies & Playwright output
 node_modules/
-.env
 test-results/
 playwright-report/
+blob-report/
+playwright/.cache/
+playwright/.auth/
+.auth/
+
+# Secrets / credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.crt
+id_rsa*
+*.keystore
+credentials*.json
+secrets*.json
+storageState*.json
+auth*.json
+.npmrc
+.netrc
+
+# Misc
+.DS_Store
+*.log
+.vscode/
+.idea/
