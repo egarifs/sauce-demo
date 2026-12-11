@@ -1,0 +1,29 @@
+{
+  "name": "sauce-demo",
+  "version": "1.0.0",
+  "description": "QA test project for Sauce Demo.",
+  "main": "index.js",
+  "scripts": {
+    "test": "playwright test",
+    "test:e2e": "playwright test tests/checkout.e2e.spec.ts",
+    "report": "playwright show-report"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/egarifs/sauce-demo.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/egarifs/sauce-demo/issues"
+  },
+  "homepage": "https://github.com/egarifs/sauce-demo#readme",
+  "devDependencies": {
+    "@playwright/test": "^1.65.2",
+    "@types/node": "^26.6.12",
+    "dotenv": "^18.0.10",
+    "typescript": "^7.0.2"
+  }
+}
